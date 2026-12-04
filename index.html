@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6f1" />
+    <meta name="description" content="Grow yourself. Grow your pet. A little progress every day becomes a life-sized adventure." />
+    <title>lifepet — Grow yourself. Grow your pet.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Jua&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="lifepet home"><span class="brand-mark">✳</span> life<span>pet</span></a>
+        <div class="side-label" data-i18n="menu">MENU</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span><span data-i18n="home">Home</span></button>
+          <button class="nav-link" data-page="quests"><span class="nav-icon">✳</span><span data-i18n="quests">Quests</span><span class="nav-count" id="quest-count">3</span></button>
+          <button class="nav-link" data-page="inventory"><span class="nav-icon">▣</span><span data-i18n="closet">Closet</span></button>
+          <button class="nav-link" data-page="collection"><span class="nav-icon">♧</span><span data-i18n="collection">Collection</span></button>
+          <button class="nav-link" data-page="profile"><span class="nav-icon">◉</span><span data-i18n="profile">My growth</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="streak-card">
+            <div class="streak-flame">✦</div>
+            <div><strong><span id="streak-number">1</span> <span data-i18n="dayStreak">day streak</span></strong><small data-i18n="smallSteps">Small steps count!</small></div>
+          </div>
+          <button class="side-profile" data-page="profile">
+            <div class="avatar-mini" id="avatar-mini">🐱</div>
+            <div class="side-profile-copy"><strong id="side-name">Your journey</strong><small data-i18n="yourJourney">Your journey</small></div>
+            <span class="side-dots">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">✳</span> life<span>pet</span></div>
+          <div class="welcome-copy">
+            <p class="eyebrow" data-i18n="goodDay">A little progress goes a long way</p>
+            <h1 id="page-title" data-i18n="home">Home</h1>
+          </div>
+          <div class="top-actions">
+            <div class="coin-pill"><span class="coin-icon">●</span><strong id="coin-count">0</strong><span class="coin-label" data-i18n="coins">coins</span></div>
+            <button class="language-button" id="language-toggle" aria-label="Switch language">한</button>
+            <button class="icon-button notification-button" aria-label="Notifications">♧<i></i></button>
+          </div>
+        </header>
+
+        <section class="page-section active" id="page-home">
+          <div class="hero-grid">
+            <article class="pet-stage">
+              <div class="stage-topline"><span class="live-dot"></span><span data-i18n="hangingOut">Hanging out with you</span><button class="more-button" id="pet-mood" aria-label="Change pet mood">···</button></div>
+              <div class="stage-sparkle sparkle-one">✦</div><div class="stage-sparkle sparkle-two">✧</div><div class="stage-sparkle sparkle-three">✧</div>
+              <div class="pet-platform"><div class="pet-shadow"></div><div class="pet-art" id="pet-art"></div></div>
+              <div class="pet-speech" id="pet-speech" data-i18n="petHello">You’re doing great!</div>
+              <div class="pet-summary">
+                <div><span class="stage-chip" id="stage-chip">BABY</span><h2 id="pet-name">Mochi</h2><p><span data-i18n="level">Level</span> <b id="level-number">1</b><span class="summary-separator">·</span><span id="pet-type-label">Kitty</span></p></div>
+                <button class="edit-name-button" id="rename-pet" aria-label="Rename pet">✎</button>
+              </div>
+            </article>
+            <article class="progress-card">
+              <div class="card-heading"><div><p class="eyebrow" data-i18n="yourJourney">YOUR JOURNEY</p><h2 data-i18n="growingTogether">Growing together</h2></div><div class="level-badge">LV. <span id="card-level">1</span></div></div>
+              <p class="progress-copy" id="xp-copy">You’re off to a lovely start.</p>
+              <div class="xp-track"><div class="xp-fill" id="xp-fill"></div><span class="xp-pet">✦</span></div>
+              <div class="xp-labels"><span><b id="xp-current">0</b> EXP</span><span><b id="xp-next">100</b> EXP</span></div>
+              <div class="next-evolution"><div class="evolution-icon">✧</div><div><small data-i18n="nextEvolution">NEXT EVOLUTION</small><strong id="next-stage">Little one</strong></div><span id="xp-remaining">100 EXP to go</span></div>
+              <div class="stat-divider"></div>
+              <div class="stats-heading"><strong data-i18n="yourStats">Your stats</strong><span data-i18n="growingWithYou">Growing with you</span></div>
+              <div class="stat-list" id="stat-list"></div>
+            </article>
+          </div>
+
+          <div class="section-heading">
+            <div><p class="eyebrow" data-i18n="littleWins">LITTLE WINS, BIG GROWTH</p><h2 data-i18n="todaysQuests">Today’s quests</h2></div>
+            <button class="text-button" data-page="quests"><span data-i18n="allQuests">All quests</span> <span>→</span></button>
+          </div>
+          <div class="quest-grid" id="home-quests"></div>
+          <div class="bottom-row">
+            <article class="quote-card"><span class="quote-mark">“</span><div><p data-i18n="quote">You don’t have to be perfect. Just a little better than yesterday.</p><small data-i18n="quoteBy">A note for your journey</small></div><span class="quote-flower">✿</span></article>
+            <button class="add-quest-card" id="add-quest"><span class="add-circle">＋</span><span><strong data-i18n="yourOwnQuest">Your own quest</strong><small data-i18n="customQuestDesc">Did something else? It counts.</small></span><span class="add-arrow">→</span></button>
+          </div>
+        </section>
+
+        <section class="page-section" id="page-quests">
+          <div class="page-intro"><p class="eyebrow" data-i18n="showUpForYou">SHOW UP FOR YOU</p><h2 data-i18n="everyBitCounts">Every little bit counts.</h2><p data-i18n="questIntro">Choose something you did today and help your pet grow.</p></div>
+          <div class="quest-grid full-quest-grid" id="all-quests"></div>
+          <button class="outline-add" id="add-quest-secondary">＋ <span data-i18n="addCustomQuest">Add a custom quest</span></button>
+          <div class="log-card"><div class="section-heading compact"><div><p class="eyebrow" data-i18n="YOUR_STEPS">YOUR STEPS</p><h2 data-i18n="recentActivity">Recent activity</h2></div></div><div id="activity-log" class="activity-log"></div></div>
+        </section>
+
+        <section class="page-section" id="page-inventory">
+          <div class="page-intro"><p class="eyebrow" data-i18n="makeItYours">MAKE IT YOURS</p><h2 data-i18n="closetTitle">A little something for your pal.</h2><p data-i18n="closetIntro">Dress up your pet with the treasures you’ve earned.</p></div>
+          <div class="shop-header"><div class="tab-switch"><button class="shop-tab active" data-shop-tab="shop" data-i18n="shop">Shop</button><button class="shop-tab" data-shop-tab="owned" data-i18n="owned">Owned</button></div><span class="shop-balance">● <b id="shop-coins">0</b> <span data-i18n="coins">coins</span></span></div>
+          <div class="item-grid" id="item-grid"></div>
+          <div class="customize-card"><div><p class="eyebrow" data-i18n="yourCompanion">YOUR COMPANION</p><h3 data-i18n="pickYourPal">Pick your pal</h3><p data-i18n="pickPalDesc">Your journey, your kind of magic.</p></div><div class="pet-picker" id="pet-picker"></div></div>
+        </section>
+
+        <section class="page-section" id="page-collection">
+          <div class="page-intro"><p class="eyebrow" data-i18n="everyChapter">EVERY CHAPTER COUNTS</p><h2 data-i18n="collectionTitle">Your little world.</h2><p data-i18n="collectionIntro">Every level is a memory of the things you’ve done.</p></div>
+          <div class="collection-feature" id="collection-feature"></div>
+          <div class="section-heading"><div><p class="eyebrow" data-i18n="GROWTH_JOURNAL">GROWTH JOURNAL</p><h2 data-i18n="stagesDiscovered">Stages discovered</h2></div></div>
+          <div class="stage-collection" id="stage-collection"></div>
+        </section>
+
+        <section class="page-section" id="page-profile">
+          <div class="page-intro"><p class="eyebrow" data-i18n="lookHowFar">LOOK HOW FAR YOU’VE COME</p><h2 data-i18n="growthLooksGood">Growth looks good on you.</h2><p data-i18n="profileIntro">Small choices, adding up to something wonderful.</p></div>
+          <div class="profile-stats" id="profile-stats"></div>
+          <div class="log-card profile-log"><div class="section-heading compact"><div><p class="eyebrow" data-i18n="YOUR_STEPS">YOUR STEPS</p><h2 data-i18n="growthTimeline">Your growth timeline</h2></div></div><div id="profile-log" class="activity-log"></div></div>
+          <button class="reset-button" id="reset-progress" data-i18n="resetProgress">Start a fresh journey</button>
+        </section>
+
+        <footer class="footer"><span>✳ life<span>pet</span></span><span data-i18n="footerLine">Grow yourself. Grow your pet.</span><button id="share-button" data-i18n="shareJourney">Share your journey ↗</button></footer>
+      </main>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span><small data-i18n="home">Home</small></button>
+        <button class="nav-link" data-page="quests"><span class="nav-icon">✳</span><small data-i18n="quests">Quests</small></button>
+        <button class="nav-link" data-page="inventory"><span class="nav-icon">▣</span><small data-i18n="closet">Closet</small></button>
+        <button class="nav-link" data-page="collection"><span class="nav-icon">♧</span><small data-i18n="collection">Collection</small></button>
+        <button class="nav-link" data-page="profile"><span class="nav-icon">◉</span><small data-i18n="profile">Profile</small></button>
+      </nav>
+    </div>
+    <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
